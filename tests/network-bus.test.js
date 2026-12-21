@@ -74,5 +74,33 @@ export async function runNetworkBusTests() {
     assert(payload !== 'HELLO', 'Expected payload to be altered');
   });
 
+  await test('emits telemetry events and respects unregisterNode', async () => {
+    const bus = new VirtualNetworkBus({ baudRate: 24000, noiseProbability: 0, dropProbability: 0 });
+    const events = [];
+    const received = [];
+
+    const unsub = bus.onEvent((ev) => events.push(ev.type));
+    bus.registerNode('NODE-A', () => {});
+    bus.registerNode('NODE-B', (pkt) => received.push(pkt));
+    bus.unregisterNode('NODE-B');
+
+    const res = bus.send('NODE-A', 'TEST');
+    await new Promise((r) => setTimeout(r, res.delayMs + 20));
+    unsub();
+
+    assert(received.length === 0, 'Unregistered node should not receive packets');
+    assert(events.includes('tx_complete'), 'Expected tx_complete telemetry event');
+  });
+
+  await test('serves seabios.bin and vgabios.bin ROMs from assets/roms/', async () => {
+    const sea = await fetch('../assets/roms/seabios.bin');
+    const vga = await fetch('../assets/roms/vgabios.bin');
+    assert(sea.ok && vga.ok, 'Expected both ROM files to be fetchable');
+    const seaBuf = await sea.arrayBuffer();
+    const vgaBuf = await vga.arrayBuffer();
+    assert(seaBuf.byteLength > 100000, 'Expected seabios.bin to be >100KB');
+    assert(vgaBuf.byteLength > 10000, 'Expected vgabios.bin to be >10KB');
+  });
+
   return results;
 }
