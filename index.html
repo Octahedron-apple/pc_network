@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Flawed 1980s/90s PC Network</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="p-2 sm:p-6 flex flex-col items-center justify-center min-h-screen bg-[#1d1b17] text-[#e5dec9] font-mono">
+  <!-- Main Beige PC Network Chassis -->
+  <main class="pc-chassis w-full max-w-6xl rounded-xl p-3 sm:p-6 flex flex-col gap-4 sm:gap-5 bg-[#d4cbb3] text-[#2f2b23] border-4 border-[#635c49] shadow-2xl">
+    <!-- Top Brand & Network Status Strip -->
+    <header class="flex flex-wrap items-center justify-between gap-2 px-1 border-b border-[#9c9278] pb-2">
+      <div class="flex items-center gap-3">
+        <span class="px-2 py-0.5 bg-[#2c2821] text-[#e5dec9] text-sm sm:text-base tracking-widest border border-[#78705b]">
+          NET-BUS
+        </span>
+        <h1 class="text-xl sm:text-2xl tracking-wider font-bold">
+          FLAWED 80s/90s PC NETWORK // NODE TERMINAL
+        </h1>
+      </div>
+      <div class="flex items-center gap-4 text-xs sm:text-sm text-[#4a4437]">
+        <div class="flex items-center gap-1.5">
+          <span id="power-led" class="w-2.5 h-2.5 rounded-full bg-[#35ff69] inline-block"></span>
+          <span>POWER</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="carrier-led" class="w-2.5 h-2.5 rounded-full bg-[#3b382f] inline-block"></span>
+          <span>CARRIER</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="hdd-led" class="w-2.5 h-2.5 rounded-full bg-[#3b382f] inline-block"></span>
+          <span>HDD / FDD</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Recessed Monitor Bezel -->
+    <section class="monitor-bezel rounded-lg p-3 sm:p-5 bg-[#b6ac92] border-4 border-[#635c49]">
+      <!-- CRT Display -->
+      <div
+        id="crt-screen"
+        class="crt-screen crt-scanlines rounded-md h-[58vh] sm:h-[62vh] min-h-[340px] flex flex-col bg-[#0c100d] text-[#9ef0a6] border-2 border-[#1b1e1b] overflow-hidden"
+      >
+        <!-- Top Status Bar -->
+        <div class="flex items-center justify-between px-3 py-1.5 border-b border-current/25 text-sm sm:text-base bg-black/25 select-none">
+          <span id="node-banner">NODE 01 // 2400 BAUD // COAX-BUS</span>
+          <span id="dos-clock">00:00:00</span>
+        </div>
+
+        <!-- Scrollable Terminal Output -->
+        <div
+          id="terminal-output"
+          class="terminal-scroll flex-1 p-3 sm:p-4 text-lg sm:text-xl leading-snug overflow-y-auto whitespace-pre-wrap break-words"
+        >
+          <div>Initializing virtual network bus...</div>
+          <div>Ready for Web Worker nodes (js-dos / v86).</div>
+        </div>
+
+        <!-- Command Input Line -->
+        <form id="command-form" class="flex items-center gap-2 px-3 sm:px-4 py-2 border-t border-current/20 bg-black/20">
+          <label id="prompt-label" for="cmd-input" class="text-lg sm:text-xl select-none shrink-0">C:\&gt;</label>
+          <input
+            id="cmd-input"
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Terminal Command Input"
+            class="w-full bg-transparent text-current text-lg sm:text-xl outline-none"
+          />
+        </form>
+      </div>
+
+      <!-- Monitor Chin Controls -->
+      <div class="mt-3 sm:mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-mode="phosphor" class="hw-btn px-3 py-1.5 rounded text-sm font-bold bg-[#ece6d5] border-2 border-[#635c49]">
+            P31 GREEN
+          </button>
+          <button type="button" data-mode="amber" class="hw-btn px-3 py-1.5 rounded text-sm font-bold bg-[#ece6d5] border-2 border-[#635c49]">
+            AMBER
+          </button>
+          <button type="button" data-mode="vga" class="hw-btn px-3 py-1.5 rounded text-sm font-bold bg-[#ece6d5] border-2 border-[#635c49]">
+            VGA BLUE
+          </button>
+          <button type="button" id="toggle-scanlines" class="hw-btn px-3 py-1.5 rounded text-sm font-bold bg-[#ece6d5] border-2 border-[#635c49]">
+            SCANLINES
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-reset" class="hw-btn px-3 py-1.5 rounded text-sm font-bold bg-[#ece6d5] border-2 border-[#635c49]">
+            RESET
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lower Beige Deck: Floppy Bay & Network Node Selector -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center px-1">
+      <div class="md:col-span-5 bg-[#c8bfa6] border-2 border-[#8c8269] rounded p-3 flex flex-col gap-2">
+        <div class="flex items-center justify-between text-xs sm:text-sm text-[#3d382e]">
+          <span>DRIVE A: 1.2MB 5.25"</span>
+          <span id="floppy-status">READY</span>
+        </div>
+        <div class="h-4 rounded-sm bg-[#4e493c] border-2 border-[#2b2720]"></div>
+      </div>
+
+      <div class="md:col-span-4 h-16 sm:h-20 rounded border border-[#968c72] opacity-80 bg-[#b6ac92]"></div>
+
+      <div class="md:col-span-3 flex flex-wrap md:justify-end gap-2">
+        <span class="text-xs sm:text-sm text-[#4a4437]">NODES: 01 | 02 | 03</span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
