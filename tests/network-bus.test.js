@@ -1,0 +1,78 @@
+import { VirtualNetworkBus } from '../js/network-bus.js';
+
+function assert(condition, message) {
+  if (!condition) {
+    throw new Error(`Assertion failed: ${message}`);
+  }
+}
+
+export async function runNetworkBusTests() {
+  const results = [];
+
+  function test(name, fn) {
+    try {
+      const maybePromise = fn();
+      if (maybePromise instanceof Promise) {
+        return maybePromise.then(
+          () => results.push({ name, passed: true }),
+          (err) => results.push({ name, passed: false, error: err.message })
+        );
+      }
+      results.push({ name, passed: true });
+    } catch (err) {
+      results.push({ name, passed: false, error: err.message });
+    }
+    return Promise.resolve();
+  }
+
+  await test('calculates baud-rate transmission delay accurately', () => {
+    const bus = new VirtualNetworkBus({ baudRate: 2400 });
+    // 2400 baud ~= 240 bytes/sec -> 240 bytes = 1000ms
+    assert(bus.getTransmissionDelayMs(240) === 1000, 'Expected 1000ms for 240 bytes at 2400 baud');
+    assert(bus.getTransmissionDelayMs(24) === 100, 'Expected 100ms for 24 bytes at 2400 baud');
+  });
+
+  await test('delivers payload to other registered nodes without echoing to sender', async () => {
+    const bus = new VirtualNetworkBus({ baudRate: 24000, noiseProbability: 0, dropProbability: 0 });
+    const receivedByA = [];
+    const receivedByB = [];
+
+    bus.registerNode('NODE-A', (pkt) => receivedByA.push(pkt));
+    bus.registerNode('NODE-B', (pkt) => receivedByB.push(pkt));
+
+    const res = bus.send('NODE-A', 'ATDT 555-0199');
+    assert(res.status === 'ok', 'Expected ok status');
+
+    await new Promise((r) => setTimeout(r, res.delayMs + 20));
+    assert(receivedByA.length === 0, 'Sender should not receive its own broadcast');
+    assert(receivedByB.length === 1, 'Receiver should get 1 packet');
+    assert(receivedByB[0].payload === 'ATDT 555-0199', 'Payload should match');
+  });
+
+  await test('detects coax collision when two nodes transmit simultaneously', () => {
+    const bus = new VirtualNetworkBus({ baudRate: 1200, noiseProbability: 0, dropProbability: 0 });
+    bus.registerNode('NODE-A', () => {});
+    bus.registerNode('NODE-B', () => {});
+
+    const first = bus.send('NODE-A', 'HELLO WORLD');
+    const second = bus.send('NODE-B', 'COLLIDE');
+
+    assert(first.status === 'ok', 'First transmission should start');
+    assert(second.status === 'collision', 'Second simultaneous transmission should collide');
+  });
+
+  await test('simulates NO CARRIER drop when dropProbability is 1', () => {
+    const bus = new VirtualNetworkBus({ dropProbability: 1, rng: () => 0.1 });
+    const res = bus.send('NODE-A', 'PING');
+    assert(res.status === 'no_carrier', 'Expected no_carrier status');
+  });
+
+  await test('injects line noise when noiseProbability is 1', () => {
+    const bus = new VirtualNetworkBus({ noiseProbability: 1, dropProbability: 0, rng: () => 0.2 });
+    const { payload, corrupted } = bus.applyNoise('HELLO');
+    assert(corrupted === true, 'Expected corrupted=true');
+    assert(payload !== 'HELLO', 'Expected payload to be altered');
+  });
+
+  return results;
+}

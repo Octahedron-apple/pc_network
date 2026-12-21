@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PC Network — Unit Test Runner</title>
+  <style>
+    body { font-family: monospace; background: #111; color: #ddd; padding: 20px; }
+    .pass { color: #35ff69; }
+    .fail { color: #ff5555; }
+  </style>
+</head>
+<body>
+  <h1>VirtualNetworkBus Unit Tests</h1>
+  <ul id="results"></ul>
+  <script type="module">
+    import { runNetworkBusTests } from './network-bus.test.js';
+
+    const list = document.getElementById('results');
+    const results = await runNetworkBusTests();
+
+    for (const r of results) {
+      const li = document.createElement('li');
+      li.className = r.passed ? 'pass' : 'fail';
+      li.textContent = r.passed ? `PASS: ${r.name}` : `FAIL: ${r.name} — ${r.error}`;
+      list.appendChild(li);
+    }
+  </script>
+</body>
+</html>
