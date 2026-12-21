@@ -14,7 +14,7 @@
 
 ![Flawed 1980s/90s PC Network Terminal](./docs/assets/demo.png)
 
-*(Note: `docs/assets/demo.png` is a live headless Chromium capture of the running app; `ffmpeg` was not available in the build environment for video encoding.)*
+[Watch Showcase Video (`demo.mp4`)](./docs/assets/demo.mp4)
 
 ## Features
 
