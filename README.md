@@ -12,9 +12,11 @@
 
 ## Showcase
 
-![Flawed 1980s/90s PC Network Terminal](./docs/assets/demo.png)
+<video src="./docs/assets/demo.mp4" controls width="100%" poster="./docs/assets/demo.png">
+  Your browser does not support the video tag. <a href="./docs/assets/demo.mp4">Watch demo.mp4</a>
+</video>
 
-[Watch Showcase Video (`demo.mp4`)](./docs/assets/demo.mp4)
+![Flawed 1980s/90s PC Network Terminal](./docs/assets/demo.png)
 
 ## Features
 
