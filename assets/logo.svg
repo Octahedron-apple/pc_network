@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Beige DOS CRT PC Logo">
+  <defs>
+    <linearGradient id="top-crown" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ede3cb" />
+      <stop offset="100%" stop-color="#d2c3a3" />
+    </linearGradient>
+    <linearGradient id="front-bezel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e7dcc2" />
+      <stop offset="55%" stop-color="#d9cbb0" />
+      <stop offset="100%" stop-color="#c3b293" />
+    </linearGradient>
+    <linearGradient id="chin-bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d5c6a8" />
+      <stop offset="100%" stop-color="#b4a282" />
+    </linearGradient>
+    <linearGradient id="recess-shadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6b5f4c" />
+      <stop offset="50%" stop-color="#8b7d66" />
+      <stop offset="100%" stop-color="#a8987d" />
+    </linearGradient>
+
+    <radialGradient id="crt-screen" cx="42%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#224f31" />
+      <stop offset="55%" stop-color="#112b1a" />
+      <stop offset="100%" stop-color="#07140c" />
+    </radialGradient>
+    <linearGradient id="glass-glare" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="32%" stop-color="#ffffff" stop-opacity="0.06" />
+      <stop offset="34%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="led-glow" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#b9ffca" />
+      <stop offset="50%" stop-color="#34e865" />
+      <stop offset="100%" stop-color="#138231" />
+    </radialGradient>
+    <filter id="phosphor-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1.6" fill="#000000" fill-opacity="0.34" />
+    </pattern>
+    <clipPath id="crt-clip">
+      <path d="M 48 64 Q 128 56 208 64 Q 214 106 208 152 Q 128 160 48 152 Q 42 106 48 64 Z" />
+    </clipPath>
+  </defs>
+
+  <path d="M 38 214 H 218 V 226 Q 218 234 208 234 H 48 Q 38 234 38 226 Z" fill="#9c8b6d" stroke="#5f5442" stroke-width="2.5" />
+  <rect x="64" y="210" width="22" height="7" rx="2" fill="#7d6f56" />
+  <rect x="170" y="210" width="22" height="7" rx="2" fill="#7d6f56" />
+
+  <path d="M 38 36 Q 38 22 54 22 H 202 Q 218 22 218 36 L 230 52 H 26 Z" fill="url(#top-crown)" stroke="#685c49" stroke-width="2.5" stroke-linejoin="round" />
+  <line x1="46" y1="31" x2="210" y2="31" stroke="#f7f2e4" stroke-width="2" stroke-linecap="round" opacity="0.75" />
+
+  <rect x="22" y="44" width="212" height="170" rx="18" fill="url(#front-bezel)" stroke="#685c49" stroke-width="2.5" />
+  <path d="M 34 46 H 222" stroke="#f8f3e6" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
+
+  <rect x="34" y="54" width="188" height="112" rx="14" fill="url(#recess-shadow)" stroke="#736652" stroke-width="1.5" />
+  <rect x="39" y="58" width="178" height="104" rx="11" fill="#cbbba0" />
+
+  <g clip-path="url(#crt-clip)">
+    <rect x="36" y="52" width="184" height="114" fill="url(#crt-screen)" />
+    <rect x="36" y="52" width="184" height="114" fill="url(#scanlines)" />
+
+    <g filter="url(#phosphor-glow)" fill="#7dff9d">
+      <text x="58" y="121" font-family="'Courier New', Courier, monospace" font-size="40" font-weight="700" letter-spacing="2">C:\&gt;</text>
+      <rect x="155" y="88" width="23" height="36" rx="2" fill="#8effaa" />
+    </g>
+
+    <path d="M 36 52 H 220 V 126 Q 130 98 36 128 Z" fill="url(#glass-glare)" />
+    <path d="M 48 64 Q 128 56 208 64 Q 214 106 208 152 Q 128 160 48 152 Q 42 106 48 64 Z" fill="none" stroke="#000000" stroke-width="8" opacity="0.32" />
+  </g>
+
+  <line x1="24" y1="176" x2="232" y2="176" stroke="#8a7b62" stroke-width="2" />
+  <line x1="24" y1="178.5" x2="232" y2="178.5" stroke="#f5efe0" stroke-width="1.5" opacity="0.65" />
+  <rect x="24" y="180" width="208" height="32" rx="12" fill="url(#chin-bar)" opacity="0.45" />
+
+  <circle cx="52" cy="196" r="7.5" fill="#6b5f4c" />
+  <circle cx="52" cy="196" r="5.5" fill="url(#led-glow)" />
+
+  <g transform="translate(76, 196)" fill="none" stroke="#6f6350" stroke-width="2.4" stroke-linecap="round">
+    <path d="M -4.8 -5.2 A 7.2 7.2 0 1 0 4.8 -5.2" />
+    <line x1="0" y1="-8.5" x2="0" y2="-1.2" />
+  </g>
+
+  <g fill="#7c6f59">
+    <rect x="148" y="186" width="66" height="4" rx="2" />
+    <rect x="148" y="194" width="66" height="4" rx="2" />
+    <rect x="148" y="202" width="66" height="4" rx="2" />
+  </g>
+</svg>
