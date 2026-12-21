@@ -102,5 +102,24 @@ export async function runNetworkBusTests() {
     assert(vgaBuf.byteLength > 10000, 'Expected vgabios.bin to be >10KB');
   });
 
+  await test('broadcasts from NODE-01 to both NODE-02 and NODE-03 on 3-node bus', async () => {
+    const bus = new VirtualNetworkBus({ baudRate: 24000, noiseProbability: 0, dropProbability: 0 });
+    const rx1 = [];
+    const rx2 = [];
+    const rx3 = [];
+
+    bus.registerNode('NODE-01', (pkt) => rx1.push(pkt));
+    bus.registerNode('NODE-02', (pkt) => rx2.push(pkt));
+    bus.registerNode('NODE-03', (pkt) => rx3.push(pkt));
+
+    const res = bus.send('NODE-01', 'HELLO_ALL_NODES');
+    assert(res.status === 'ok', 'Expected ok status');
+
+    await new Promise((r) => setTimeout(r, res.delayMs + 20));
+    assert(rx1.length === 0, 'Sender NODE-01 should not receive its own broadcast');
+    assert(rx2.length === 1 && rx2[0].from === 'NODE-01', 'NODE-02 should receive from NODE-01');
+    assert(rx3.length === 1 && rx3[0].from === 'NODE-01', 'NODE-03 should receive from NODE-01');
+  });
+
   return results;
 }
