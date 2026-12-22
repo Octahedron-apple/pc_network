@@ -121,5 +121,13 @@ export async function runNetworkBusTests() {
     assert(rx3.length === 1 && rx3[0].from === 'NODE-01', 'NODE-03 should receive from NODE-01');
   });
 
+  await test('main.js configures 2 PCs with 4:3 CRT aspect ratio', async () => {
+    const res = await fetch('../js/main.js');
+    assert(res.ok, 'Expected js/main.js to be fetchable');
+    const src = await res.text();
+    assert(src.includes("['NODE-01', 'NODE-02']"), 'Expected 2-PC NODE_IDS');
+    assert(src.includes('aspect-[4/3]'), 'Expected 4:3 CRT aspect ratio');
+  });
+
   return results;
 }
