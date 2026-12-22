@@ -22,14 +22,11 @@ function pulseLed(el, activeClass, duration = 260) {
 
 function createSeparatePC(nodeId) {
   const pc = document.createElement('article');
-  pc.className = 'pc-chassis rounded-xl p-4 flex flex-col gap-3.5 text-[#2f2b23]';
+  pc.className = 'pc-chassis rounded-xl p-4 flex flex-col gap-3.5 text-[#2f2b23] w-full md:w-[calc(50%-0.75rem)] max-w-[600px]';
 
   pc.innerHTML = `
     <!-- PC Header -->
-    <div class="flex items-center justify-between px-1">
-      <span class="px-2 py-0.5 bg-[#2c2821] text-[#e5dec9] text-sm tracking-widest border border-[#78705b]">
-        ${nodeId}
-      </span>
+    <div class="flex items-center justify-end px-1">
       <div class="flex items-center gap-3 text-xs text-[#4a4437]">
         <span class="flex items-center gap-1">
           <span class="w-2.5 h-2.5 rounded-full led-on inline-block"></span>
@@ -46,9 +43,9 @@ function createSeparatePC(nodeId) {
       </div>
     </div>
 
-    <!-- Recessed Monitor Bezel -->
-    <section class="monitor-bezel rounded-lg p-3 flex-1 flex flex-col gap-3">
-      <div data-crt class="crt-screen crt-scanlines rounded-md h-[48vh] min-h-[320px] flex-1 flex flex-col overflow-hidden">
+    <!-- Recessed Monitor Bezel (4:3 CRT) -->
+    <section class="monitor-bezel rounded-lg p-3 flex flex-col gap-3">
+      <div data-crt class="crt-screen crt-scanlines rounded-md aspect-[4/3] w-full flex flex-col overflow-hidden">
         <div data-output class="terminal-scroll flex-1 p-3 text-base sm:text-lg leading-snug overflow-y-auto whitespace-pre-wrap break-words"></div>
         <form data-form class="flex items-center gap-2 px-3 py-2 border-t border-current/20 bg-black/20">
           <label class="text-base sm:text-lg select-none shrink-0">C:\\&gt;</label>
