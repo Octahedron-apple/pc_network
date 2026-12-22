@@ -8,46 +8,18 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
-<body class="p-2 sm:p-6 flex flex-col items-center justify-center min-h-screen bg-[#1d1b17] text-[#e5dec9] font-mono">
-  <!-- Main Beige PC Network Chassis -->
-  <main class="pc-chassis w-full max-w-7xl rounded-xl p-3 sm:p-6 flex flex-col gap-4 sm:gap-5 bg-[#d4cbb3] text-[#2f2b23] border-4 border-[#635c49] shadow-2xl">
-    <!-- Top Brand & Network Status Strip -->
-    <header class="flex flex-wrap items-center justify-between gap-2 px-1 border-b border-[#9c9278] pb-2">
-      <div class="flex items-center gap-3">
-        <img src="./assets/logo.svg" alt="Beige DOS CRT PC Logo" class="w-9 h-9 shrink-0" />
-        <span class="px-2 py-0.5 bg-[#2c2821] text-[#e5dec9] text-sm sm:text-base tracking-widest border border-[#78705b]">
-          NET-BUS
-        </span>
-      </div>
-      <div class="flex items-center gap-4 text-xs sm:text-sm text-[#4a4437]">
-        <div class="flex items-center gap-1.5">
-          <span id="power-led" class="w-2.5 h-2.5 rounded-full led-on inline-block"></span>
-          <span>POWER</span>
-        </div>
-        <span id="bus-baud-label">2400 BAUD // COAX-BUS</span>
-        <span id="dos-clock">00:00:00</span>
-      </div>
-    </header>
+<body class="p-3 sm:p-6 min-h-screen flex flex-col gap-5 bg-[#1d1b17] text-[#e5dec9] font-mono">
+  <!-- Top Bar with Larger Logo -->
+  <header class="w-full max-w-[1600px] mx-auto flex items-center justify-between px-1">
+    <div class="flex items-center gap-3">
+      <img src="./assets/logo.svg" alt="Beige DOS CRT PC Logo" class="w-14 h-14 shrink-0" />
+    </div>
+    <span id="dos-clock" class="text-base sm:text-lg text-[#d4cbb3]">00:00:00</span>
+  </header>
 
-    <!-- Multi-Node CRT Screens Grid (3 Nodes) -->
-    <section id="nodes-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <!-- Node terminals are mounted here by js/main.js -->
-    </section>
-
-    <!-- Monitor Chin Controls -->
-    <section class="flex flex-wrap items-center justify-between gap-3 px-1 pt-1 border-t border-[#9c9278]">
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" id="toggle-scanlines" class="hw-btn px-3 py-1.5 rounded text-sm font-bold">
-          SCANLINES
-        </button>
-        <button type="button" id="btn-reset-all" class="hw-btn px-3 py-1.5 rounded text-sm font-bold">
-          RESET ALL NODES
-        </button>
-      </div>
-      <div class="text-xs sm:text-sm text-[#4a4437]">
-        <span>NODES: NODE-01 | NODE-02 | NODE-03</span>
-      </div>
-    </section>
+  <!-- 3 Separate Beige PCs -->
+  <main id="pcs-grid" class="w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-3 gap-5 flex-1 items-stretch">
+    <!-- Each PC chassis is mounted here by js/main.js -->
   </main>
 
   <script type="module" src="./js/main.js"></script>
