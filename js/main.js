@@ -2,13 +2,16 @@ import { VirtualNetworkBus } from './network-bus.js';
 import { RetroAudio } from './audio.js';
 
 const pcsGridEl = document.getElementById('pcs-grid');
+const pillsEl = document.getElementById('pc-pills');
 const clockEl = document.getElementById('dos-clock');
 
+const MAX_PCS = 4;
 const audio = new RetroAudio();
 const bus = new VirtualNetworkBus({ baudRate: 2400 });
-const NODE_IDS = ['NODE-01', 'NODE-02'];
 
-const nodeControllers = new Map();
+const pcs = [];
+let activeIndex = 0;
+let nextPcNumber = 1;
 
 function pulseLed(el, activeClass, duration = 260) {
   if (!el) return;
@@ -20,12 +23,38 @@ function pulseLed(el, activeClass, duration = 260) {
   }, duration);
 }
 
-function createSeparatePC(nodeId) {
-  const pc = document.createElement('article');
-  pc.className = 'pc-chassis rounded-xl p-4 flex flex-col gap-3.5 text-[#2f2b23] w-full md:w-[calc(50%-0.75rem)] max-w-[600px]';
+function renderPills() {
+  if (!pillsEl) return;
+  pillsEl.innerHTML = '';
+  pcs.forEach((pc, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = `PC ${idx + 1}`;
+    btn.className = `hw-btn px-2.5 py-1 rounded text-xs font-bold ${
+      idx === activeIndex ? 'ring-2 ring-[#2f2b23]' : 'opacity-75'
+    }`;
+    btn.addEventListener('click', () => focusPC(idx));
+    pillsEl.appendChild(btn);
+  });
+}
 
-  pc.innerHTML = `
-    <!-- PC Header -->
+function focusPC(index) {
+  if (index < 0 || index >= pcs.length) return;
+  activeIndex = index;
+  const target = pcs[index];
+  target.el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  target.inputEl.focus();
+  renderPills();
+}
+
+function addPC() {
+  if (pcs.length >= MAX_PCS) return;
+  const nodeId = `NODE-0${nextPcNumber++}`;
+
+  const pcEl = document.createElement('article');
+  pcEl.className = 'pc-chassis snap-center shrink-0 rounded-xl p-4 flex flex-col gap-3.5 text-[#2f2b23] w-[92vw] sm:w-[75vw] md:w-[48%] max-w-[600px]';
+
+  pcEl.innerHTML = `
     <div class="flex items-center justify-end px-1">
       <div class="flex items-center gap-3 text-xs text-[#4a4437]">
         <span class="flex items-center gap-1">
@@ -43,7 +72,6 @@ function createSeparatePC(nodeId) {
       </div>
     </div>
 
-    <!-- Recessed Monitor Bezel (4:3 CRT) -->
     <section class="monitor-bezel rounded-lg p-3 flex flex-col gap-3">
       <div data-crt class="crt-screen crt-scanlines rounded-md aspect-[4/3] w-full flex flex-col overflow-hidden">
         <div data-output class="terminal-scroll flex-1 p-3 text-base sm:text-lg leading-snug overflow-y-auto whitespace-pre-wrap break-words"></div>
@@ -61,7 +89,6 @@ function createSeparatePC(nodeId) {
         </form>
       </div>
 
-      <!-- Monitor Chin Controls -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
         <div class="flex flex-wrap items-center gap-1.5">
           <button type="button" data-quick="DIR" class="hw-btn px-2.5 py-1 rounded text-xs font-bold">DIR</button>
@@ -73,7 +100,6 @@ function createSeparatePC(nodeId) {
       </div>
     </section>
 
-    <!-- Lower Beige Deck: Floppy Drive & Ventilation -->
     <section class="grid grid-cols-12 gap-2.5 items-center">
       <div class="col-span-7 bg-[#c8bfa6] border-2 border-[#8c8269] rounded p-2.5 flex flex-col gap-1.5">
         <div class="flex items-center justify-between text-[11px] text-[#3d382e]">
@@ -89,15 +115,15 @@ function createSeparatePC(nodeId) {
     </section>
   `;
 
-  pcsGridEl.appendChild(pc);
+  pcsGridEl.appendChild(pcEl);
 
-  const crtEl = pc.querySelector('[data-crt]');
-  const outputEl = pc.querySelector('[data-output]');
-  const formEl = pc.querySelector('[data-form]');
-  const inputEl = pc.querySelector('[data-input]');
-  const carrierLedEl = pc.querySelector('[data-carrier-led]');
-  const hddLedEl = pc.querySelector('[data-hdd-led]');
-  const floppyStatusEl = pc.querySelector('[data-floppy-status]');
+  const crtEl = pcEl.querySelector('[data-crt]');
+  const outputEl = pcEl.querySelector('[data-output]');
+  const formEl = pcEl.querySelector('[data-form]');
+  const inputEl = pcEl.querySelector('[data-input]');
+  const carrierLedEl = pcEl.querySelector('[data-carrier-led]');
+  const hddLedEl = pcEl.querySelector('[data-hdd-led]');
+  const floppyStatusEl = pcEl.querySelector('[data-floppy-status]');
   let scanlinesEnabled = true;
 
   function appendLine(text) {
@@ -120,11 +146,11 @@ function createSeparatePC(nodeId) {
   worker.onmessage = (event) => {
     const { type, payload } = event.data || {};
     if (type === 'READY') {
-      appendLine(payload.message || `[${payload.nodeId}] Booted in ${payload.mode} mode.`);
+      appendLine(payload.message || `[${payload.nodeId}] Booted.`);
     } else if (type === 'SERIAL_OUT') {
       pulseLed(hddLedEl, 'led-hdd', 180);
       const result = bus.send(nodeId, payload.data);
-      appendLine(`${payload.data} (${result.status}, ${result.delayMs}ms)`);
+      appendLine(`TX -> ${payload.data} (${result.status}, ${result.delayMs}ms)`);
     } else if (type === 'TERMINAL_LINE') {
       appendLine(payload.text);
     }
@@ -134,6 +160,11 @@ function createSeparatePC(nodeId) {
     if (!cmd) return;
     if (cmd.toUpperCase() === 'CLS') {
       outputEl.innerHTML = '';
+      return;
+    }
+    if (cmd.toUpperCase() === 'RESET') {
+      audio.playCarrierTone(980, 0.15);
+      worker.postMessage({ type: 'RESET' });
       return;
     }
     appendLine(`C:\\>${cmd}`);
@@ -148,26 +179,25 @@ function createSeparatePC(nodeId) {
     sendCommand(cmd);
   });
 
-  pc.querySelectorAll('[data-quick]').forEach((btn) => {
+  pcEl.querySelectorAll('[data-quick]').forEach((btn) => {
     btn.addEventListener('click', () => {
       sendCommand(btn.getAttribute('data-quick'));
       inputEl.focus();
     });
   });
 
-  pc.querySelector('[data-scanlines]')?.addEventListener('click', () => {
+  pcEl.querySelector('[data-scanlines]')?.addEventListener('click', () => {
     scanlinesEnabled = !scanlinesEnabled;
     crtEl.classList.toggle('scanlines-off', !scanlinesEnabled);
     inputEl.focus();
   });
 
-  pc.querySelector('[data-reset]')?.addEventListener('click', () => {
-    audio.playCarrierTone(980, 0.15);
-    worker.postMessage({ type: 'RESET' });
+  pcEl.querySelector('[data-reset]')?.addEventListener('click', () => {
+    sendCommand('RESET');
     inputEl.focus();
   });
 
-  pc.querySelector('[data-eject]')?.addEventListener('click', () => {
+  pcEl.querySelector('[data-eject]')?.addEventListener('click', () => {
     floppyStatusEl.textContent = 'SEEKING...';
     pulseLed(hddLedEl, 'led-hdd', 400);
     audio.playFloppySeek();
@@ -178,20 +208,51 @@ function createSeparatePC(nodeId) {
   });
 
   worker.postMessage({ type: 'INIT', payload: { nodeId } });
-  return { worker, appendLine };
+
+  const controller = { nodeId, el: pcEl, inputEl, worker, appendLine };
+  pcs.push(controller);
+  renderPills();
+  return controller;
 }
 
-for (const nodeId of NODE_IDS) {
-  nodeControllers.set(nodeId, createSeparatePC(nodeId));
+function removePC() {
+  if (pcs.length <= 1) return;
+  const removed = pcs.pop();
+  bus.unregisterNode(removed.nodeId);
+  removed.worker.terminate();
+  removed.el.remove();
+  if (activeIndex >= pcs.length) {
+    activeIndex = pcs.length - 1;
+  }
+  renderPills();
 }
+
+// Initialize with 2 PCs
+addPC();
+addPC();
+
+document.getElementById('btn-prev-pc')?.addEventListener('click', () => {
+  focusPC(Math.max(0, activeIndex - 1));
+});
+
+document.getElementById('btn-next-pc')?.addEventListener('click', () => {
+  focusPC(Math.min(pcs.length - 1, activeIndex + 1));
+});
+
+document.getElementById('btn-add-pc')?.addEventListener('click', () => {
+  addPC();
+  focusPC(pcs.length - 1);
+});
+
+document.getElementById('btn-remove-pc')?.addEventListener('click', removePC);
 
 bus.onEvent(({ type, detail }) => {
+  const target = pcs.find((p) => p.nodeId === detail.fromNodeId);
+  if (!target) return;
   if (type === 'collision') {
-    nodeControllers.get(detail.fromNodeId)?.appendLine(
-      `!! COAX COLLISION (${detail.fromNodeId} vs ${detail.activeNode})`
-    );
+    target.appendLine(`!! COAX COLLISION (${detail.fromNodeId} vs ${detail.activeNode})`);
   } else if (type === 'no_carrier') {
-    nodeControllers.get(detail.fromNodeId)?.appendLine('NO CARRIER');
+    target.appendLine('NO CARRIER');
   }
 });
 

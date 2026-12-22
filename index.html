@@ -8,17 +8,31 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
-<body class="p-3 sm:p-6 min-h-screen flex flex-col gap-5 bg-[#1d1b17] text-[#e5dec9] font-mono">
-  <!-- Top Bar with Larger Logo -->
-  <header class="w-full max-w-[1600px] mx-auto flex items-center justify-between px-1">
+<body class="p-3 sm:p-6 min-h-screen flex flex-col gap-4 bg-[#1d1b17] text-[#e5dec9] font-mono">
+  <!-- Top Bar with Logo, Slider Controls, and PC Count (Max 4) -->
+  <header class="w-full max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-3 px-1">
     <div class="flex items-center gap-3">
       <img src="./assets/logo.svg" alt="Beige DOS CRT PC Logo" class="w-14 h-14 shrink-0" />
     </div>
+
+    <!-- Sliding Focus & Bus Controls -->
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" id="btn-prev-pc" class="hw-btn px-2.5 py-1 rounded text-xs font-bold">◀ PREV</button>
+      <div id="pc-pills" class="flex items-center gap-1.5"></div>
+      <button type="button" id="btn-next-pc" class="hw-btn px-2.5 py-1 rounded text-xs font-bold">NEXT ▶</button>
+      <span class="mx-1 text-[#635c49]">|</span>
+      <button type="button" id="btn-add-pc" class="hw-btn px-2.5 py-1 rounded text-xs font-bold">+ ADD PC</button>
+      <button type="button" id="btn-remove-pc" class="hw-btn px-2.5 py-1 rounded text-xs font-bold">- REMOVE PC</button>
+    </div>
+
     <span id="dos-clock" class="text-base sm:text-lg text-[#d4cbb3]">00:00:00</span>
   </header>
 
-  <!-- 3 Separate Beige PCs (Staggered Brick Layout) -->
-  <main id="pcs-grid" class="w-full max-w-[1400px] mx-auto flex flex-wrap justify-center gap-6 flex-1 items-start">
+  <!-- Sliding PC Carousel (Bus Topology, Max 4 PCs) -->
+  <main
+    id="pcs-grid"
+    class="w-full max-w-[1400px] mx-auto flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3 flex-1 items-start"
+  >
     <!-- Each PC chassis is mounted here by js/main.js -->
   </main>
 
