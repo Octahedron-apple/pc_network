@@ -129,5 +129,13 @@ export async function runNetworkBusTests() {
     assert(src.includes('aspect-[4/3]'), 'Expected 4:3 CRT aspect ratio');
   });
 
+  await test('loads v86 WASM runtime and ROMs for booting', async () => {
+    assert(typeof window.V86 === 'function', 'Expected window.V86 to be loaded');
+    const wasmRes = await fetch('../assets/v86/v86.wasm');
+    assert(wasmRes.ok, 'Expected v86.wasm to be fetchable');
+    const wasmBuf = await wasmRes.arrayBuffer();
+    assert(wasmBuf.byteLength > 1000000, 'Expected v86.wasm to be >1MB');
+  });
+
   return results;
 }

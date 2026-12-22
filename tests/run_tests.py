@@ -46,7 +46,7 @@ def main():
                 "--headless",
                 "--no-sandbox",
                 "--disable-gpu",
-                "--virtual-time-budget=3000",
+                "--virtual-time-budget=8000",
                 "--dump-dom",
                 url,
             ],
