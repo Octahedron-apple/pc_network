@@ -6,7 +6,7 @@ const clockEl = document.getElementById('dos-clock');
 
 const audio = new RetroAudio();
 const bus = new VirtualNetworkBus({ baudRate: 2400 });
-const NODE_IDS = ['NODE-01', 'NODE-02', 'NODE-03'];
+const NODE_IDS = ['NODE-01', 'NODE-02'];
 
 const nodeControllers = new Map();
 
